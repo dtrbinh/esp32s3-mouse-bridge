@@ -198,6 +198,13 @@ void UsbMouseDevice::task() {
             if (high_samples == kBypassDebounceSamples) bypass_ = false;
         }
 
+        // TinyUSB clears its own suspended flag on unplug/reset without
+        // calling tud_resume_cb(), which would leave suspended_ stuck when the
+        // host powers up after the board. Resync from the stack.
+        if (suspended_.load(std::memory_order_relaxed) && tud_mounted() &&
+            !tud_suspended()) {
+            on_resume();
+        }
         const bool usb_ready = !suspended_.load(std::memory_order_relaxed) &&
                                tud_hid_ready();
         if (!suspended_.load(std::memory_order_relaxed) &&
