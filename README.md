@@ -36,10 +36,8 @@ No additional wiring to these pins is needed or recommended for BLE input.
 
 The SDK is installed outside the repository at `~/esp/esp-idf`; do not create
 a repository-local `.toolchains` installation. The shared installation is
-currently ESP-IDF 5.5.1. The firmware still requires ESP-IDF >=6.0.3,<6.2:
-`ble_hogp_client.cpp` uses `ble_gap_rpa_resolve()`, which is unavailable in
-5.5.1. Port this address-resolution code before building with the shared SDK;
-changing the dependency version alone does not make the firmware compatible.
+ESP-IDF 6.1.1 (the firmware requires >=6.0.3,<6.2). If `cmake` or `ninja` is
+missing from PATH, run `python $IDF_PATH/tools/idf_tools.py install cmake ninja`.
 
 Activate and check the shared SDK:
 
@@ -49,7 +47,7 @@ source "$HOME/esp/esp-idf/export.sh"
 idf.py --version
 ```
 
-Once the firmware and SDK versions are compatible, build with:
+Build with:
 
 ```bash
 idf.py -C apps/ble_only build
